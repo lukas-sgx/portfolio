@@ -68,7 +68,7 @@
 
     <header class="site-header page-wrap">
         <a class="wordmark" href="#" aria-label="Lukas Soigneux, home">
-            <span class="wordmark-mark" aria-hidden="true">L</span>
+            <img class="wordmark-mark" src="assets/images/profil.jpg" alt="" />
             <span>Lukas Soigneux</span>
         </a>
         <nav class="site-nav" aria-label="Main navigation">
@@ -101,14 +101,36 @@
                 </div>
             </div>
 
-            <div class="hero-portrait" aria-label="Portrait of Lukas Soigneux">
-                <div class="portrait-grid" aria-hidden="true"></div>
-                <div class="portrait-frame">
-                    <img src="assets/images/profil.jpg" alt="Lukas Soigneux" fetchpriority="high" />
+            <div class="hero-visual" aria-label="Illustration of a Kubernetes platform and its services">
+                <div class="visual-grid" aria-hidden="true"></div>
+                <div class="infra-diagram" aria-hidden="true">
+                    <p class="diagram-label">PLATFORM / 01</p>
+                    <svg class="diagram-connectors" viewBox="0 0 360 260" preserveAspectRatio="none">
+                        <path d="M52 54v56h44m168 0h44V54M180 171v36" />
+                        <circle cx="52" cy="110" r="3" />
+                        <circle cx="308" cy="110" r="3" />
+                        <circle cx="180" cy="207" r="3" />
+                    </svg>
+                    <div class="service-node service-api">
+                        <span class="service-indicator"></span>
+                        <span><b>API</b><small>READY</small></span>
+                    </div>
+                    <div class="service-node service-borrow">
+                        <span class="service-indicator"></span>
+                        <span><b>BORROW</b><small>ACTIVE</small></span>
+                    </div>
+                    <div class="cluster-node">
+                        <span class="cluster-icon" aria-hidden="true">K8S</span>
+                        <span><b>Kubernetes</b><small>CONTROL PLANE</small></span>
+                    </div>
+                    <div class="service-node service-observe">
+                        <span class="service-indicator"></span>
+                        <span><b>OBSERVE</b><small>LIVE</small></span>
+                    </div>
+                    <div class="diagram-footer"><span>99.99% uptime</span><span>ALL SYSTEMS NORMAL</span></div>
                 </div>
-                <span class="portrait-stamp" aria-hidden="true">BUILD<br />OPERATE<br />IMPROVE</span>
-                <span class="portrait-orbit orbit-one" aria-hidden="true"></span>
-                <span class="portrait-orbit orbit-two" aria-hidden="true"></span>
+                <span class="visual-orbit orbit-one" aria-hidden="true"></span>
+                <span class="visual-orbit orbit-two" aria-hidden="true"></span>
             </div>
         </section>
 
@@ -240,7 +262,7 @@
 
     <footer class="site-footer page-wrap">
         <a class="wordmark footer-mark" href="#" aria-label="Back to top">
-            <span class="wordmark-mark" aria-hidden="true">L</span>
+            <img class="wordmark-mark" src="assets/images/profil.jpg" alt="" />
             <span>Lukas Soigneux</span>
         </a>
         <p>Automating infrastructure. Improving reliability.</p>

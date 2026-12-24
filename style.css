@@ -166,7 +166,7 @@ a:focus-visible { outline: 2px solid var(--orange); outline-offset: 5px; }
 html[data-theme="dark"] .theme-icon-sun { display: inline; }
 
 .hero {
-    min-height: 620px;
+    min-height: 560px;
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
     align-items: center;
@@ -218,6 +218,10 @@ html[data-theme="dark"] .theme-icon-sun { display: inline; }
     text-decoration: none;
     transition: transform .2s ease, background .2s ease;
 }
+.button-copy { display: grid; gap: 3px; text-align: left; }
+.button-copy > span { font-family: var(--mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+.button-copy strong { font-size: 11px; font-weight: 600; white-space: nowrap; }
+.button-primary { min-height: 64px; gap: 12px; padding: 8px 10px 8px 15px; }
 .button-primary { color: var(--button-fg); background: var(--button-bg); }
 .button-primary:hover { transform: translateY(-2px); background: var(--button-hover-bg); }
 .button-arrow {
@@ -313,7 +317,7 @@ html[data-theme="dark"] .theme-icon-sun { display: inline; }
 .thread-rule { height: 1px; flex: 1; margin-inline: 8px; background: var(--band-rule); }
 .thread-side-note { color: var(--band-muted); font-size: 11px !important; letter-spacing: 0 !important; text-transform: none !important; }
 
-.work-section { padding-block: 100px 112px; }
+.work-section { padding-block: 80px 112px; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 50px; }
 .section-heading h2 {
     margin: 16px 0 0;
@@ -504,7 +508,7 @@ html[data-theme="dark"] .theme-icon-sun { display: inline; }
 .site-footer nav a { color: var(--muted); font-size: 11px; }
 
 @media (min-width: 1400px) {
-    .hero { min-height: 680px; }
+    .hero { min-height: 620px; }
 }
 
 @media (max-width: 760px) {
@@ -512,7 +516,7 @@ html[data-theme="dark"] .theme-icon-sun { display: inline; }
     .site-header { min-height: 70px; }
     .site-nav { gap: 18px; }
     .site-nav a { font-size: 11px; }
-    .hero { min-height: auto; grid-template-columns: 1fr; gap: 28px; padding-block: 70px 58px; }
+    .hero { min-height: auto; grid-template-columns: 1fr; gap: 28px; padding-block: 56px 44px; }
     .hero h1 { font-size: clamp(56px, 12vw, 82px); }
     .hero-intro { max-width: 520px; font-size: 14px; }
     .hero-portrait { width: min(75%, 320px); justify-self: center; margin: 3px 8% 0 0; }

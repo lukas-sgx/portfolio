@@ -26,12 +26,22 @@
     <meta name="twitter:image" content="https://lukas.soigneux.fr/assets/images/profil.jpg" />
 
     <link rel="canonical" href="https://lukas.soigneux.fr/" />
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="stylesheet" href="./assets/css/font.css" />
     <link rel="stylesheet" href="./style.css" />
     <script>
         const savedTheme = localStorage.getItem('theme');
         document.documentElement.dataset.theme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Lukas Soigneux",
+      "alternateName": "lukas.soigneux.fr",
+      "url": "https://lukas.soigneux.fr/"
+    }
     </script>
 
     <script type="application/ld+json">

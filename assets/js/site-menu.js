@@ -29,27 +29,11 @@ if (siteNav) {
             </header>
             <label class="command-search">
                 <span class="command-search-icon" aria-hidden="true">⌕</span>
-                <input type="search" autocomplete="off" placeholder="Search pages and projects…"
-                    aria-label="Search pages and projects" aria-describedby="command-menu-help" />
+                <input type="search" autocomplete="off" placeholder="Search projects and links…"
+                    aria-label="Search projects and links" aria-describedby="command-menu-help" />
                 <kbd>ESC</kbd>
             </label>
-            <p class="command-menu-help" id="command-menu-help">Use ↑ ↓ to browse, Enter to open, or Esc to close.</p>
-            <section class="command-menu-section" aria-label="Navigation">
-                <h3>Navigation</h3>
-                <ul>
-                    <li><a href="${root}index.html" data-menu-item data-search="home portfolio start"><span
-                                class="command-item-index">01</span><span class="command-item-title">Home</span><span
-                                class="command-item-arrow" aria-hidden="true">↗</span></a></li>
-                    <li><a href="${root}index.html#work" data-menu-item
-                            data-search="selected work projects portfolio"><span class="command-item-index">02</span>
-                            <span class="command-item-title">Selected work</span><span class="command-item-arrow"
-                                aria-hidden="true">↗</span></a></li>
-                    <li><a href="${root}index.html#contact" data-menu-item
-                            data-search="contact email get in touch"><span class="command-item-index">03</span><span
-                                class="command-item-title">Contact</span><span class="command-item-arrow"
-                                aria-hidden="true">↗</span></a></li>
-                </ul>
-            </section>
+            <p class="command-menu-help" id="command-menu-help">Use ↑ ↓ to browse, Enter to open the first match, or Esc to close.</p>
             <section class="command-menu-section" aria-label="Projects">
                 <h3>Projects</h3>
                 <ul>
@@ -123,6 +107,7 @@ if (siteNav) {
 
     const openMenu = () => {
         if (!menu.open) menu.showModal();
+        document.documentElement.classList.add('command-menu-open');
         trigger.setAttribute('aria-expanded', 'true');
         search.value = '';
         filterMenu();
@@ -131,7 +116,10 @@ if (siteNav) {
 
     trigger.addEventListener('click', openMenu);
     menu.querySelector('.command-menu-close').addEventListener('click', closeMenu);
-    menu.addEventListener('close', () => trigger.setAttribute('aria-expanded', 'false'));
+    menu.addEventListener('close', () => {
+        document.documentElement.classList.remove('command-menu-open');
+        trigger.setAttribute('aria-expanded', 'false');
+    });
     search.addEventListener('input', filterMenu);
     menu.addEventListener('click', (event) => {
         if (event.target === menu) closeMenu();
@@ -141,6 +129,11 @@ if (siteNav) {
         if (event.key === 'Escape') {
             event.preventDefault();
             closeMenu();
+            return;
+        }
+        if (event.key === 'Enter' && event.target === search) {
+            event.preventDefault();
+            menuItems.find((item) => !item.parentElement.hidden)?.click();
             return;
         }
         if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
@@ -159,7 +152,8 @@ if (siteNav) {
     document.addEventListener('keydown', (event) => {
         if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
             event.preventDefault();
-            openMenu();
+            if (menu.open) closeMenu();
+            else openMenu();
         }
     });
 }

@@ -190,12 +190,14 @@ a:focus-visible { outline: 2px solid var(--orange); outline-offset: 5px; }
     margin: auto;
     padding: 0;
     overflow-y: auto;
+    overscroll-behavior: contain;
     border: 1px solid var(--line);
     border-radius: 6px;
     color: var(--ink);
     background: var(--paper);
     box-shadow: 0 24px 90px rgba(0, 0, 0, .35);
 }
+html.command-menu-open { overflow: hidden; }
 .command-menu[open] { animation: command-menu-in .18s ease-out both; }
 .command-menu::backdrop { background: rgba(15, 18, 15, .72); backdrop-filter: blur(5px); }
 .command-menu-inner { padding: 22px; }

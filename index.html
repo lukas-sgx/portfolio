@@ -74,6 +74,7 @@
 </head>
 
 <body>
+    <div class="page-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header page-wrap">
@@ -116,10 +117,15 @@
                 <div class="infra-diagram" aria-hidden="true">
                     <p class="diagram-label">PLATFORM / 01</p>
                     <svg class="diagram-connectors" viewBox="0 0 360 260" preserveAspectRatio="none">
-                        <path d="M52 54v56h44m168 0h44V54M180 171v36" />
-                        <circle cx="52" cy="110" r="3" />
-                        <circle cx="308" cy="110" r="3" />
+                        <path class="diagram-route diagram-route-left" d="M52 54v76h44" />
+                        <path class="diagram-route diagram-route-right" d="M308 54v76h-44" />
+                        <path class="diagram-route diagram-route-down" d="M180 171v36" />
+                        <circle cx="96" cy="130" r="3" />
+                        <circle cx="264" cy="130" r="3" />
                         <circle cx="180" cy="207" r="3" />
+                        <circle class="diagram-packet" data-route="left" cx="52" cy="54" r="3" />
+                        <circle class="diagram-packet" data-route="right" cx="308" cy="54" r="3" />
+                        <circle class="diagram-packet" data-route="down" cx="180" cy="171" r="3" />
                     </svg>
                     <div class="service-node service-api">
                         <span class="service-indicator"></span>
@@ -173,8 +179,13 @@
                             <span>Creator of <a href="https://github.com/magic-artifactory" target="_blank"
                                     rel="noopener noreferrer">Magic Artifactory</a></span><span>Go · Kubernetes</span>
                         </div>
-                        <a class="project-link" href="https://github.com/magic-artifactory/borrow" target="_blank"
-                            rel="noopener noreferrer">Explore borrow <span aria-hidden="true">↗</span></a>
+                        <div class="project-actions">
+                            <a class="project-link" href="projects/borrow.html">View project <span
+                                    aria-hidden="true">↗</span></a>
+                            <a class="project-link project-link-external"
+                                href="https://github.com/magic-artifactory/borrow" target="_blank"
+                                rel="noopener noreferrer">GitHub repository <span aria-hidden="true">↗</span></a>
+                        </div>
                     </div>
                     <div class="project-art borrow-art" aria-hidden="true">
                         <p class="borrow-art-label">MAGIC ARTIFACTORY <span>PLATFORM / 01</span></p>
@@ -215,8 +226,13 @@
                             <p class="entry-type">Team project</p>
                             <h4>C_zsh</h4>
                             <p>A Unix shell in C, built with a team.</p>
-                            <a class="project-link" href="https://github.com/OpenCz/C_zsh" target="_blank"
-                                rel="noopener noreferrer">Explore the shell <span aria-hidden="true">↗</span></a>
+                            <div class="project-actions">
+                                <a class="project-link" href="projects/c-zsh.html">View project <span
+                                        aria-hidden="true">↗</span></a>
+                                <a class="project-link project-link-external" href="https://github.com/OpenCz/C_zsh"
+                                    target="_blank" rel="noopener noreferrer">GitHub repository <span
+                                        aria-hidden="true">↗</span></a>
+                            </div>
                         </article>
                     </div>
                 </article>
@@ -230,8 +246,13 @@
                         <div class="project-meta">
                             <span>Personal project</span><span>Python · C · ARM</span>
                         </div>
-                        <a class="project-link" href="https://github.com/lukas-sgx/GBA-sdk" target="_blank"
-                            rel="noopener noreferrer">Explore the SDK <span aria-hidden="true">↗</span></a>
+                        <div class="project-actions">
+                            <a class="project-link" href="projects/gba-sdk.html">View project <span
+                                    aria-hidden="true">↗</span></a>
+                            <a class="project-link project-link-external" href="https://github.com/lukas-sgx/GBA-sdk"
+                                target="_blank" rel="noopener noreferrer">GitHub repository <span
+                                    aria-hidden="true">↗</span></a>
+                        </div>
                     </div>
                     <div class="project-art gba-art" aria-hidden="true">
                         <div class="gba-art-label">A tiny world, from scratch <span>GBA / 03</span></div>
@@ -283,7 +304,166 @@
             <a href="assets/pdf/CV_Lukas_Soigneux.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
         </nav>
     </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script>
+        if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            gsap.registerPlugin(ScrollTrigger);
+
+            const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+            intro.from('.site-header', { y: -14, autoAlpha: 0, duration: 0.45 })
+                .from('.hero-copy > *', { y: 18, autoAlpha: 0, duration: 0.5, stagger: 0.08 }, '-=0.18')
+                .from('.hero-visual', { y: 20, autoAlpha: 0, duration: 0.65 }, '-=0.38')
+                .from('.service-node, .cluster-node', {
+                    scale: 0.88,
+                    transformOrigin: 'center center',
+                    duration: 0.42,
+                    stagger: 0.08
+                }, '-=0.35')
+                .fromTo('.diagram-connectors path', {
+                    strokeDasharray: (_, path) => path.getTotalLength(),
+                    strokeDashoffset: (_, path) => path.getTotalLength()
+                }, {
+                    strokeDashoffset: 0,
+                    duration: 0.6
+                }, '-=0.25');
+
+            intro.call(() => {
+                gsap.utils.toArray('.diagram-packet').forEach((packet, index) => {
+                    const route = document.querySelector(`.diagram-route-${packet.dataset.route}`);
+                    const distance = { value: 0 };
+                    const length = route.getTotalLength();
+
+                    gsap.to(distance, {
+                        value: length,
+                        duration: Math.max(1.4, length / 52),
+                        delay: index * 0.35,
+                        repeat: -1,
+                        repeatDelay: 0.3,
+                        ease: 'none',
+                        onUpdate: () => {
+                            const point = route.getPointAtLength(distance.value);
+                            packet.setAttribute('cx', point.x);
+                            packet.setAttribute('cy', point.y);
+                        }
+                    });
+                });
+            });
+
+            gsap.to('.page-progress', {
+                scaleX: 1,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: document.documentElement,
+                    start: 'top top',
+                    end: 'bottom bottom',
+                    scrub: 0.25
+                }
+            });
+            gsap.to('.visual-orbit', {
+                y: (index) => index ? -10 : 10,
+                duration: 2.4,
+                ease: 'sine.inOut',
+                repeat: -1,
+                yoyo: true,
+                stagger: 0.35
+            });
+            gsap.to('.system-pulse', {
+                scale: 1.8,
+                autoAlpha: 0.45,
+                duration: 1,
+                transformOrigin: 'center',
+                ease: 'sine.inOut',
+                repeat: -1,
+                yoyo: true
+            });
+            gsap.to('.service-indicator, .thread-dot', {
+                scale: 1.3,
+                duration: 1.1,
+                ease: 'sine.inOut',
+                repeat: -1,
+                yoyo: true,
+                stagger: 0.18
+            });
+            gsap.utils.toArray('.section-heading').forEach((element) => {
+                gsap.from(element, {
+                    y: 20,
+                    autoAlpha: 0,
+                    duration: 0.55,
+                    ease: 'power2.out',
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 86%',
+                        once: true
+                    }
+                });
+            });
+
+            gsap.utils.toArray('.project').forEach((project) => {
+                const gbaArt = project.querySelector('.gba-art');
+                const content = Array.from(
+                    project.querySelectorAll('.project-copy > *, .project-art, .ecosystem-entry')
+                ).filter((element) => element !== gbaArt);
+                gsap.from(content, {
+                    y: 20,
+                    autoAlpha: 0,
+                    duration: 0.55,
+                    stagger: 0.07,
+                    ease: 'power2.out',
+                    scrollTrigger: {
+                        trigger: project,
+                        start: 'top 84%',
+                        once: true
+                    }
+                });
+
+                if (gbaArt) {
+                    const gbaIntro = gsap.timeline({
+                        scrollTrigger: {
+                            trigger: project,
+                            start: 'top 84%',
+                            once: true
+                        },
+                        onComplete: () => {
+                            gsap.to(project.querySelector('.pixel-player'), {
+                                y: -4,
+                                duration: 0.38,
+                                ease: 'steps(2)',
+                                repeat: -1,
+                                yoyo: true
+                            });
+                        }
+                    });
+                    gbaIntro.from(gbaArt, { y: 20, autoAlpha: 0, duration: 0.55, ease: 'power2.out' })
+                        .from(project.querySelector('.handheld'), {
+                            rotation: -9,
+                            scale: 0.82,
+                            autoAlpha: 0,
+                            duration: 0.75
+                        }, '-=0.15')
+                        .from(project.querySelectorAll('.pixel'), {
+                            scale: 0,
+                            transformOrigin: 'center',
+                            duration: 0.25,
+                            stagger: 0.06
+                        }, '-=0.3');
+                }
+            });
+
+            gsap.from('.contact-inner > div', {
+                y: 22,
+                autoAlpha: 0,
+                duration: 0.6,
+                stagger: 0.12,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: '.contact-section',
+                    start: 'top 82%',
+                    once: true
+                }
+            });
+        }
+
         const themeButton = document.querySelector('#theme-toggle');
         const currentTheme = document.documentElement.dataset.theme;
         themeButton.setAttribute('aria-pressed', String(currentTheme === 'dark'));
@@ -298,6 +478,7 @@
             themeButton.title = `Switch to ${nextTheme === 'dark' ? 'light' : 'dark'} mode`;
         });
     </script>
+    <script src="assets/js/site-menu.js"></script>
 </body>
 
 </html>

@@ -76,6 +76,11 @@ if (siteNav) {
                             data-menu-item data-search="github code repositories"><span
                                 class="command-item-index">↗</span><span class="command-item-title">GitHub</span><span
                                 class="command-item-arrow" aria-hidden="true">↗</span></a></li>
+                    <li><a href="https://www.linkedin.com/in/lukas-soigneux/" target="_blank"
+                            rel="noopener noreferrer" data-menu-item data-search="linkedin professional profile"><span
+                                class="command-item-index">in</span><span
+                                class="command-item-title">LinkedIn</span><span class="command-item-arrow"
+                                aria-hidden="true">↗</span></a></li>
                     <li><a href="mailto:lukas.soigneux@epitech.eu" data-menu-item
                             data-search="email contact mail"><span class="command-item-index">@</span><span
                                 class="command-item-title">Email</span><span class="command-item-arrow"

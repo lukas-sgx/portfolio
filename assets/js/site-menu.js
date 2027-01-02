@@ -1,8 +1,8 @@
-const siteNav = document.querySelector('.site-nav');
+const siteNav = document.querySelector('.site-nav, .editorial-nav');
 if (siteNav) {
     const projectPage = document.body.classList.contains('project-page');
     const root = projectPage ? '../' : './';
-    const trigger = document.createElement('button');
+    const trigger = siteNav.querySelector('.command-trigger') || document.createElement('button');
     trigger.className = 'command-trigger';
     trigger.type = 'button';
     trigger.setAttribute('aria-label', 'Open quick navigation menu');
@@ -12,7 +12,9 @@ if (siteNav) {
     trigger.setAttribute('aria-expanded', 'false');
     trigger.title = 'Quick menu (Ctrl+K or ⌘K)';
     trigger.innerHTML = '<span>Menu</span><kbd>Ctrl K</kbd>';
-    siteNav.insertBefore(trigger, siteNav.querySelector('#theme-toggle'));
+    if (!trigger.isConnected) {
+        siteNav.insertBefore(trigger, siteNav.querySelector('#theme-toggle'));
+    }
 
     const menu = document.createElement('dialog');
     menu.id = 'quick-menu';

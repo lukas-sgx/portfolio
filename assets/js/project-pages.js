@@ -1,77 +1,49 @@
-const themeButton = document.querySelector('#theme-toggle');
-if (themeButton) {
-    const currentTheme = document.documentElement.dataset.theme;
-    themeButton.setAttribute('aria-pressed', String(currentTheme === 'dark'));
-    themeButton.setAttribute('aria-label', `Switch to ${currentTheme === 'dark' ? 'light' : 'dark'} mode`);
-    themeButton.title = `Switch to ${currentTheme === 'dark' ? 'light' : 'dark'} mode`;
-    themeButton.addEventListener('click', () => {
-        const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        document.documentElement.dataset.theme = nextTheme;
-        localStorage.setItem('theme', nextTheme);
-        themeButton.setAttribute('aria-pressed', String(nextTheme === 'dark'));
-        themeButton.setAttribute('aria-label', `Switch to ${nextTheme === 'dark' ? 'light' : 'dark'} mode`);
-        themeButton.title = `Switch to ${nextTheme === 'dark' ? 'light' : 'dark'} mode`;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealTargets = document.querySelectorAll([
+    '.hero-art .art-block',
+    '.editorial-overview > *',
+    '.project-card',
+    '.project-hero-copy > *',
+    '.project-visual',
+    '.project-section-heading',
+    '.project-feature',
+    '.project-outro-inner > *'
+].join(','));
+const progress = document.querySelector('.reading-progress');
+
+if (!reducedMotion && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('motion-ready');
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('motion-visible');
+            currentObserver.unobserve(entry.target);
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+
+    revealTargets.forEach((element, index) => {
+        element.classList.add('motion-reveal');
+        element.style.setProperty('--motion-delay', `${Math.min(index % 6, 4) * 65}ms`);
+        observer.observe(element);
     });
+} else {
+    revealTargets.forEach((element) => element.classList.add('motion-visible'));
 }
 
-if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    intro.from('.site-header', { y: -18, autoAlpha: 0, duration: 0.55 })
-        .from('.project-hero-copy > *', { y: 24, autoAlpha: 0, duration: 0.65, stagger: 0.1 }, '-=0.2')
-        .from('.project-visual', { clipPath: 'inset(8% 8% 8% 8%)', autoAlpha: 0, duration: 0.9 }, '-=0.55')
-        .from('.borrow-diagram-node, .terminal-screen > p', {
-            y: 12,
-            autoAlpha: 0,
-            duration: 0.4,
-            stagger: 0.12
-        }, '-=0.45');
-
-    if (document.querySelector('.gba-project-visual')) {
-        intro.from('.gba-project-visual .handheld', {
-            rotation: -9,
-            scale: 0.82,
-            autoAlpha: 0,
-            duration: 0.75
-        }, '-=0.35').from('.gba-project-visual .pixel', {
-            scale: 0,
-            transformOrigin: 'center',
-            duration: 0.25,
-            stagger: 0.06
-        }, '-=0.3');
-
-        gsap.to('.gba-project-visual .pixel-player', {
-            y: -4,
-            duration: 0.38,
-            ease: 'steps(2)',
-            repeat: -1,
-            yoyo: true
+if (progress) {
+    let updateQueued = false;
+    const updateProgress = () => {
+        if (updateQueued) return;
+        updateQueued = true;
+        window.requestAnimationFrame(() => {
+            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+            const position = scrollable > 0 ? window.scrollY / scrollable : 0;
+            progress.style.transform = `scaleX(${Math.min(1, Math.max(0, position))})`;
+            updateQueued = false;
         });
-    }
-
-    gsap.to('.reading-progress', {
-        scaleX: 1,
-        ease: 'none',
-        scrollTrigger: {
-            trigger: document.documentElement,
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: 0.25
-        }
-    });
-
-    gsap.utils.toArray('.project-section-heading, .project-feature').forEach((element) => {
-        gsap.from(element, {
-            y: 30,
-            autoAlpha: 0,
-            duration: 0.65,
-            ease: 'power2.out',
-            scrollTrigger: {
-                trigger: element,
-                start: 'top 88%',
-                once: true
-            }
-        });
-    });
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
 }
+

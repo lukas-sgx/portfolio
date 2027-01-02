@@ -1464,13 +1464,22 @@ html.motion-ready .motion-reveal.motion-visible { opacity: 1; transform: transla
     .not-found-page .not-found {
         min-height: 0;
         grid-template-columns: 1fr;
-        gap: 30px;
-        padding-block: 48px 64px;
+        gap: 12px;
+        padding-block: 28px 42px;
     }
-    .not-found-page .not-found-content { grid-row: 1; }
     .not-found-page .not-found-visual {
-        min-height: clamp(220px, 48vw, 300px);
-        grid-row: 2;
+        min-height: clamp(130px, 34vw, 170px);
+        grid-row: 1;
+        align-self: start;
     }
-    .not-found-page .not-found-number { font-size: clamp(140px, 34vw, 190px); }
+    .not-found-page .not-found-content { grid-row: 2; }
+    .not-found-page .not-found-visual-label { top: 10%; }
+    .not-found-page .not-found-visual-note { bottom: 10%; }
+    .not-found-page .not-found-number { font-size: clamp(96px, 28vw, 132px); }
+    .not-found-page .not-found-copy { margin-top: 14px; }
+    .not-found-page .not-found .hero-actions { margin-top: 20px; }
+    .not-found-page .not-found-destinations {
+        gap: 10px 14px;
+        margin-top: 20px;
+    }
 }

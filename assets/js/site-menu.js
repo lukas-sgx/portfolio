@@ -39,16 +39,16 @@ if (siteNav) {
             <section class="command-menu-section" aria-label="Projects">
                 <h3>Projects</h3>
                 <ul>
-                    <li><a href="${root}projects/borrow.html" data-menu-item
+                    <li><a href="${root}projects/borrow/" data-menu-item
                             data-search="borrow kubernetes go operator platform"><span
                                 class="command-item-index">01</span><span
                                 class="command-item-title">borrow <small>Kubernetes operator</small></span><span
                                 class="command-item-arrow" aria-hidden="true">↗</span></a></li>
-                    <li><a href="${root}projects/c-zsh.html" data-menu-item
+                    <li><a href="${root}projects/c-zsh/" data-menu-item
                             data-search="c_zsh czsh shell unix c"><span class="command-item-index">02</span><span
                                 class="command-item-title">C_zsh <small>Unix shell in C</small></span><span
                                 class="command-item-arrow" aria-hidden="true">↗</span></a></li>
-                    <li><a href="${root}projects/gba-sdk.html" data-menu-item
+                    <li><a href="${root}projects/gba-sdk/" data-menu-item
                             data-search="gba sdk game boy advance python c assembly"><span
                                 class="command-item-index">03</span><span class="command-item-title">GBA-SDK
                                 <small>Homebrew toolkit</small></span><span class="command-item-arrow"

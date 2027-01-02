@@ -6,7 +6,7 @@
   </url>
   <url>
     <loc>https://lukas.soigneux.fr/projects/borrow/</loc>
-    <lastmod>2027-01-02</lastmod>
+  <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://lukas.soigneux.fr/projects/c-zsh/</loc>
@@ -14,6 +14,14 @@
   </url>
   <url>
     <loc>https://lukas.soigneux.fr/projects/gba-sdk/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://lukas.soigneux.fr/assets/pdf/CV_Lukas_Soigneux.pdf</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://lukas.soigneux.fr/assets/images/profil.jpg</loc>
     <lastmod>2027-01-02</lastmod>
   </url>
 </urlset>

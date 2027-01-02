@@ -1352,8 +1352,29 @@ html.motion-ready .motion-reveal.motion-visible { opacity: 1; transform: transla
     .editorial-brand { gap: 8px; font-size: clamp(11px, 3.2vw, 13px); }
     .editorial-header-actions a { font-size: clamp(10px, 2.8vw, 12px); }
     .editorial-hero { min-height: max(580px, calc(100svh - 56px)); }
-    .hero-copy { width: calc(100% - 32px); }
-    .editorial-hero h1 { font-size: clamp(2.7rem, 10vw, 4.2rem); }
+    .editorial-hero .hero-inner { display: block; }
+    .editorial-hero .hero-copy {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        left: 0;
+        width: min(860px, calc(100vw - 32px));
+        margin: 0 auto;
+        transform: translateY(-50%);
+        text-align: center;
+    }
+    .editorial-hero .hero-copy > * { margin-inline: auto; text-align: center; }
+    .editorial-hero .hero-title-line {
+        width: fit-content;
+        max-width: 100%;
+        margin-inline: auto;
+        text-align: center;
+    }
+    .editorial-hero h1 {
+        width: 100%;
+        font-size: clamp(2.7rem, 10vw, 4.2rem);
+        text-wrap: balance;
+    }
     .hero-art { opacity: .8; }
     .container-yard { transform: scale(.62); }
     .container-yard-left { transform-origin: bottom left; }

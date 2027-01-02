@@ -1,7 +1,7 @@
 const siteNav = document.querySelector('.site-nav, .editorial-nav');
 if (siteNav) {
     const projectPage = document.body.classList.contains('project-page');
-    const root = projectPage ? '../' : './';
+    const root = projectPage ? '/' : '/';
     const trigger = siteNav.querySelector('.command-trigger') || document.createElement('button');
     trigger.className = 'command-trigger';
     trigger.type = 'button';
